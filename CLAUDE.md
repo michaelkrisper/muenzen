@@ -3,7 +3,7 @@
 Münzzähler: installable web app that counts euro coins in a photo and shows count,
 total and a breakdown, entirely on the device. Vanilla JS, no framework, no build
 step: the files in the repo root are served as they are. Detection runs OpenCV.js
-(`vendor/opencv.js`, 4.12, ~11 MB) in a Web Worker. CI publishes to the own server
+(`vendor/opencv.js`, 5.0, ~13 MB) in a Web Worker. CI publishes to the own server
 (https://muenzen.krisperapps.de/). UI German.
 
 ## Commands
@@ -81,8 +81,8 @@ own server (https://muenzen.krisperapps.de/).
 - Detection changes need before/after numbers from `tools/eval.js` on photos with
   ground truth in the PR. The constants in `detect.js` are measured: `CANNY_HIGH` is
   100 because OpenCV's suggested 300 misses silver coins on light backgrounds.
-- The Emscripten module is thenable; `worker.js` deletes `cv.then`, otherwise every
-  `await` on it hangs. Keep that when touching the worker.
+- Since OpenCV.js 5 the build exports a promise of the initialised module
+  (`self.cv` in the worker, `require()` in Node): await it once, then use the module.
 - Known weak spots: very dark copper coins, coins shot at a steep angle, stacked or
   touching piles. Never tested with real phone photos so far.
 

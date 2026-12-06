@@ -14,16 +14,9 @@ function loadImage(file) {
   return { data: new Uint8ClampedArray(raw.buffer, raw.byteOffset, raw.length), width: w, height: h };
 }
 
+// The OpenCV.js build exports a promise of the initialised module.
 async function loadCv() {
-  const cv = require('../vendor/opencv.js');
-  // The Emscripten module is itself "thenable"; returned directly, await
-  // would keep resolving it forever.
-  if (!cv.Mat)
-    await new Promise((r) => {
-      cv.onRuntimeInitialized = r;
-    });
-  delete cv.then;
-  return cv;
+  return await require('../vendor/opencv.js');
 }
 
 (async () => {

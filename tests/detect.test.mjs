@@ -8,10 +8,8 @@ const { classify } = require('../classify.js');
 
 let cv;
 before(async () => {
-  cv = require('../vendor/opencv.js');
-  if (!cv.Mat) await new Promise((resolve) => (cv.onRuntimeInitialized = resolve));
-  // The Emscripten module is "thenable" and would block every await.
-  delete cv.then;
+  // The OpenCV.js build exports a promise of the initialised module.
+  cv = await require('../vendor/opencv.js');
 });
 
 // Draws discs with core and ring on a light grey background, slightly noisy.
