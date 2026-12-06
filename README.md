@@ -100,7 +100,7 @@ worker.js                 loads OpenCV.js and runs detect.js in the background
 detect.js                 circle search, rim refinement, colour measurement
 classify.js               metal, scale, denomination, amount (no OpenCV)
 sw.js                     service worker for offline use (cache names stamped on deploy)
-vendor/opencv.js          OpenCV.js 4.12.0 (Apache-2.0), see vendor/README.md
+vendor/opencv.js          OpenCV.js 5.0.0 (Apache-2.0), see vendor/README.md
 tests/                    unit tests (node:test) and browser test (headless Chrome)
 tools/                    test image generator, evaluation on your own photos, sw.js stamp
 ```

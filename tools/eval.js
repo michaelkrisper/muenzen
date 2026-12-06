@@ -7,12 +7,7 @@ const { detectCoins } = require('../detect.js');
 const { classify, dropNonCoins } = require('../classify.js');
 
 (async () => {
-  const cv = require('../vendor/opencv.js');
-  if (!cv.Mat)
-    await new Promise((r) => {
-      cv.onRuntimeInitialized = r;
-    });
-  delete cv.then;
+  const cv = await require('../vendor/opencv.js');
   const truthFile = process.argv[2];
   const truth = JSON.parse(fs.readFileSync(truthFile, 'utf8'));
   let found = 0,

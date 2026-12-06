@@ -1,13 +1,10 @@
-// Image recognition in the background, so the 10 MB OpenCV build blocks the
+// Image recognition in the background, so the 13 MB OpenCV build blocks the
 // UI neither while loading nor while computing.
 importScripts('vendor/opencv.js', 'detect.js');
 
-const ready = new Promise((resolve) => {
-  if (self.cv.Mat) resolve();
-  else self.cv.onRuntimeInitialized = resolve;
-}).then(() => {
-  // The Emscripten module is "thenable" and would block every await.
-  delete self.cv.then;
+// OpenCV.js 5 sets self.cv to a promise of the initialised module.
+const ready = Promise.resolve(self.cv).then((cv) => {
+  self.cv = cv;
   postMessage({ type: 'ready' });
 });
 
